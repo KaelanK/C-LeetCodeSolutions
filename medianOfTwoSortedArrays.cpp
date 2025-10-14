@@ -63,6 +63,7 @@ double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
     //for loop will run exactly k times to find the median, much better than my strategy cause j and k values were hard to keep track of
     // and match
     const int SENTINEL = 2000000001;
+    //Logic was failing with even and not on odd, so I separated even to do one more iteration so that it could get the second value (k+1) for the median calculation
     if (even) {
         for (int i = 0; i <= k; ++i) {
             //bound check, would incrementing a or c create an out of bound error? this is here for that reason.
@@ -180,11 +181,11 @@ int main() {
     cout << "t3: " << c << endl;
     cout << "t4: " << d << endl;
     cout << "t5: " << e << endl; 
-    cout << "t6: " << f << endl; //4.5 should be 5.5
+    cout << "t6: " << f << endl;
     cout << "t7: " << g << endl;
     cout << "t8: " << h << endl;
     cout << "t9: " << i << endl; 
-    cout << "t10: " << j << endl; //1.5 expect 2.5
+    cout << "t10: " << j << endl;
 
     return 0;
 }
