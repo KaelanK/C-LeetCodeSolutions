@@ -14,6 +14,7 @@ bool isPalindrome(const string& s, int left, int right) {
 }
 
 //t-a-c-o-c-a-t
+//a note, this method is 0(N cubed), the most optimal is 0(N squared) skip the j loop
 string longestPalindrome(string s) {
     //return the longest palindromic substring, i.e reads frontwords and backwards the same
     //base cases
