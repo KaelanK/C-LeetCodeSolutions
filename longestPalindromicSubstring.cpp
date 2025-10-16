@@ -26,8 +26,12 @@ string longestPalindrome(string s) {
     bool isPalindrome = true;
     //iterate through string
     for (int i = 0; i < s.length(); ++i) {
+        //from first index, check for palindromes
         for(int j=i+1; j<s.length(); ++j) {
+            //only check for palindromes if an identical character to the indexes character is found
             if (s[i] == s[j]) {
+                //move inward from left and right, checking for identicalness, if check fails break and continue iteration, if not check to see if it's the
+                //biggest palindrome
                 int left = i;
                 int right = j;
                 while (left < right) {
@@ -38,29 +42,36 @@ string longestPalindrome(string s) {
                     left++;
                     right--;
                 }
+                // if palindrome and the size of the current palindrome is bigger than our record, update our record
                 if (isPalindrome && j-i+1 > max_length) {
                     max_length = j-i+1;
                     palindrome = s.substr(i, j-i+1);
                 }
+                //reset palindrome to true for next palindrome check
                 isPalindrome = true;
             } 
         }
+        //a bit of optimization, if our biggest palindrome is the same size or bigger than the space we have left to check, exit function
         if (max_length >= (s.length() - i)) {
             return palindrome;
         }
 
     }
+    // if max_length is 0 it means we didn't find a palindrome so return the index of the first character, cause it's the biggest and first palindrome we found! 
     if (max_length == 0) {
         palindrome = s[0];
         return palindrome;
     }
     else {
+        //we did find a palindrome, the code the way it's set up shouldn't really get to this point but it's good to have a fallback case
         return palindrome;
     }
+    //ultimate fallback case, everything failed
     return ""; //function failed
 }
 
 int main() {
+    //leetcode cases
     string a = "babad";
     string b = "cbbd";
     cout << "a: " << longestPalindrome(a) << " b: " << longestPalindrome(b) << endl;
